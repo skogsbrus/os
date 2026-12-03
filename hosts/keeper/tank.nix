@@ -24,31 +24,29 @@ let
   mountUnits = map (m: "${utils.escapeSystemdPath m}.mount") mounts;
 
   # Long-running services that use tank. Started by tank-unlock.
-  services = {
-    immich-server = [ "/tank/media/photos" ];
-    jellyfin = mounts;
-    komga = [ "/tank/media/books" ];
-    lidarr = mounts;
-    macUserSetup = [ "/tank/backup" ];
-    netatalk = [ "/tank/backup" ];
-    nfs-server = mounts;
-    paperless-consumer = [ "/tank/media/documents" "/tank/backup" ];
-    paperless-scheduler = [ "/tank/media/documents" "/tank/backup" ];
-    paperless-task-queue = [ "/tank/media/documents" "/tank/backup" ];
-    paperless-web = [ "/tank/media/documents" "/tank/backup" ];
-    radarr = mounts;
-    samba-smbd = [ "/tank/backup" ];
-    sonarr = mounts;
-    syncthing = mounts;
-    transmission = mounts;
-    transmission-setup = mounts;
-  };
+  services = [
+    "immich-server"
+    "jellyfin"
+    "komga"
+    "lidarr"
+    "macUserSetup"
+    "netatalk"
+    "nfs-server"
+    "paperless-consumer"
+    "paperless-scheduler"
+    "paperless-task-queue"
+    "paperless-web"
+    "radarr"
+    "samba-smbd"
+    "sonarr"
+    "syncthing"
+    "transmission"
+    "transmission-setup"
+  ];
 
   # Started by timers. These only need to refuse to run while tank is locked.
   # The Backblaze jobs are guarded in sys/rclone_backup.nix.
-  timerJobs = {
-    photo_organizer_import = [ "/tank/backup" "/tank/media/photos" ];
-  };
+  timerJobs = [ "photo_organizer_import" ];
 
   tank-unlock = pkgs.writeShellScriptBin "tank-unlock" ''
     set -euo pipefail
@@ -83,15 +81,14 @@ in
   fileSystems = lib.genAttrs mounts (_: { options = [ "noauto" "nofail" ]; });
 
   # Without this, services would see empty directories while tank is locked.
-  systemd.services = lib.mapAttrs
-    (_: paths: { unitConfig.RequiresMountsFor = paths; })
-    (services // timerJobs);
+  systemd.services = lib.genAttrs (services ++ timerJobs)
+    (_: { unitConfig.RequiresMountsFor = mounts; });
 
   systemd.targets.tank = {
     description = "Services that use the encrypted tank pool";
     requires = mountUnits;
     after = mountUnits;
-    wants = map (s: "${s}.service") (lib.attrNames services);
+    wants = map (s: "${s}.service") services;
   };
 
   environment.systemPackages = [ tank-unlock ];
