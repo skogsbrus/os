@@ -140,11 +140,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1793723772,
-        "narHash": "sha256-ux0wqWb0odFYthQqgXioguSFcQBtPtrEMUjG98cagjQ=",
+        "lastModified": 1793769658,
+        "narHash": "sha256-VY0TsXuSyynay6J+LlPyEhJ2esSq1Ztbf6qwW+W3DrA=",
         "ref": "refs/heads/main",
-        "rev": "aa21d0dbe3afcdb6f13e60797bf7df2dc147a6a1",
-        "revCount": 87,
+        "rev": "f15a7ab4e92967e7e1a8c3b1a5156593080d39a3",
+        "revCount": 95,
         "type": "git",
         "url": "ssh://git@github.com/skogsbrus/foldl"
       },
