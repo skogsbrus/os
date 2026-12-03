@@ -151,6 +151,9 @@
         };
       };
 
+      checks.x86_64-linux.tank-unlock =
+        nixpkgs.legacyPackages.x86_64-linux.testers.runNixOSTest ./tests/tank-unlock.nix;
+
       darwinConfigurations = {
         airm2 = darwin.lib.darwinSystem {
           system = "aarch64-darwin";
