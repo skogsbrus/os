@@ -6,18 +6,18 @@ ifeq ($(UNAME), Darwin)
 	darwin-rebuild switch --flake .
 else
 	echo "Switching configuration on $(UNAME)" 
-	sudo nixos-rebuild switch --use-remote-sudo --flake .
+	nixos-rebuild switch --use-remote-sudo --flake .
 endif
 rb-test:
 ifeq ($(UNAME), Linux)
-	sudo nixos-rebuild test --use-remote-sudo --flake .
+	nixos-rebuild test --use-remote-sudo --flake .
 else
 	echo "Unsupported system $(UNAME)"
 endif
 
 rb-boot:
 ifeq ($(UNAME), Linux)
-	sudo nixos-rebuild boot --use-remote-sudo --flake .
+	nixos-rebuild boot --use-remote-sudo --flake .
 else
 	echo "Unsupported system $(UNAME)"
 endif
