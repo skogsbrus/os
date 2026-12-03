@@ -156,6 +156,8 @@
 
       checks.x86_64-linux.tank-unlock =
         nixpkgs.legacyPackages.x86_64-linux.testers.runNixOSTest ./tests/tank-unlock.nix;
+      checks.x86_64-linux.trial-boot =
+        nixpkgs.legacyPackages.x86_64-linux.testers.runNixOSTest ./tests/trial-boot.nix;
 
       darwinConfigurations = {
         airm2 = darwin.lib.darwinSystem {
