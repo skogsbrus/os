@@ -15,8 +15,8 @@ in
   config = mkIf cfg.enable {
     age.secrets.grafana = {
       file = ../secrets/grafana.age;
-      owner = "root";
-      group = "root";
+      owner = "grafana";
+      group = "grafana";
       mode = "400";
     };
     services.grafana = {
