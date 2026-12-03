@@ -6,6 +6,27 @@ let
   passphrase = "correct horse battery";
   media = [ "books" "documents" "games" "music" "photos" "videos" ];
   datasets = [ "tank/backup" ] ++ map (m: "tank/media/${m}") media;
+
+  # zfs prints its prompt, then disables echo and flushes pending input, so an
+  # instant answer is lost. Wait a moment before typing, like a person would.
+  unlock = pkgs.writeText "unlock.exp" ''
+    set timeout 60
+    proc answer {prompt} {
+      expect {
+        $prompt { sleep 2; send "${passphrase}\r" }
+        timeout { puts "timed out waiting for $prompt"; exit 1 }
+        eof { puts "exited before asking for $prompt"; exit 1 }
+      }
+    }
+    spawn tank-unlock
+    answer "passphrase for 'tank/backup':"
+    answer "passphrase for 'tank/media':"
+    expect {
+      timeout { puts "tank-unlock did not finish"; exit 1 }
+      eof
+    }
+    exit [lindex [wait] 3]
+  '';
 in
 {
   name = "tank-unlock";
@@ -74,12 +95,7 @@ in
         machine.fail("test -e /root/job-ran")
 
     with subtest("tank-unlock brings everything back"):
-        machine.succeed(
-            "expect -c 'set timeout 120; spawn tank-unlock;"
-            ' expect "tank/backup"; send "${passphrase}\\r";'
-            ' expect "tank/media"; send "${passphrase}\\r";'
-            " expect eof' >&2"
-        )
+        machine.succeed("expect ${unlock} >&2")
         for d in "${toString datasets}".split():
             machine.succeed(f"mountpoint -q /{d}")
         machine.succeed("test -e /tank/media/photos/marker")
