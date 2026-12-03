@@ -26,7 +26,7 @@ in
       consumptionDir = "/tank/backup/input/documents";
       consumptionDirIsPublic = true;
       port = 8000;
-      address = "localhost";
+      address = "127.0.0.1"; # must be an IP address, not a hostname
       settings = {
         PAPERLESS_OCR_LANGUAGE = "swe+eng";
         PAPERLESS_DBENGINE = "postgresql";
