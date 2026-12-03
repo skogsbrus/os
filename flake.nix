@@ -2,6 +2,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Temporary: only used by hosts/keeper/immich-2511.nix
+    nixpkgs-2511.url = "github:nixos/nixpkgs/nixos-25.11";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     darwin.url = "github:lnl7/nix-darwin/nix-darwin-26.05";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
@@ -13,7 +15,7 @@
     foldl.inputs.home-manager.follows = "home-manager";
   };
 
-  outputs = { self, nixpkgs, unstable, home-manager, darwin, agenix, private, foldl }:
+  outputs = { self, nixpkgs, nixpkgs-2511, unstable, home-manager, darwin, agenix, private, foldl }:
   let
       skogsbrus = import ./lib { inherit nixpkgs; };
   in
@@ -25,6 +27,7 @@
             inherit
               agenix
               skogsbrus
+              nixpkgs-2511
               private
               unstable;
           };
