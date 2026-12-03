@@ -41,6 +41,9 @@ in
         ({
           enable = true;
           description = " Back up ${src} to ${dst}";
+          # `rclone sync` deletes remote files that are missing locally, so never
+          # run it against the empty mount point of an unmounted filesystem.
+          unitConfig.RequiresMountsFor = [ src ];
           serviceConfig = {
             # TODO: why doesn't this work without the bash wrapper? Sames error as in authelia.nix when using $CREDENTIALS_DIRECTORY
             ExecStart = "${pkgs.bash}/bin/bash -c \"${pkgs.rclone}/bin/rclone --config $CREDENTIALS_DIRECTORY/rclone.conf sync ${src} ${rclone_config_entry}:${b2_bucket}/${dst}\"";
