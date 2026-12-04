@@ -25,7 +25,7 @@ in
   config = with pkgs; mkIf cfg.enable {
     home.packages = []
     ++ (if cfg.enableAll || cfg.lua then [
-      luaPackages.lua-lsp
+      lua-language-server
     ] else [ ])
     ++ (if cfg.enableAll || cfg.yaml then [
       yaml-language-server

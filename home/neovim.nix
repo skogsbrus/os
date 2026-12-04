@@ -1,7 +1,6 @@
 { config
 , lib
 , pkgs
-, unstable
 , ...
 }:
 let
@@ -62,7 +61,6 @@ in
   config = {
     programs.neovim = {
       enable = true;
-      package = with unstable.legacyPackages.${pkgs.system}; neovim-unwrapped;
       viAlias = true;
       vimAlias = true;
       withRuby = false;
