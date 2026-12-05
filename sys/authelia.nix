@@ -1,14 +1,13 @@
 { config
 , lib
 , pkgs
-, unstable
 , skogsbrus
 , private
 , ...
 }:
 let
   cfg = config.skogsbrus.authelia;
-  authelia = unstable.legacyPackages.${pkgs.system}.authelia;
+  authelia = pkgs.authelia;
   inherit (lib) mkIf mkOption mkEnableOption types;
 in
 {
