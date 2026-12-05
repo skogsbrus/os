@@ -1,6 +1,7 @@
 { config
 , pkgs
 , lib
+, private
 , ...
 }:
 let
@@ -14,7 +15,7 @@ in
 
   config = mkIf cfg.enable {
     age.secrets.grafana = {
-      file = ../secrets/grafana.age;
+      file = "${private}/secrets/grafana.age";
       owner = "grafana";
       group = "grafana";
       mode = "400";

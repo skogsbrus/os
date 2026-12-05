@@ -1,6 +1,7 @@
 { config
 , lib
 , pkgs
+, private
 , ...
 }:
 let
@@ -28,7 +29,7 @@ in
     ];
 
     age.secrets.backblaze_b2_backup_prod_rclone_config = {
-      file = ../secrets/backblaze_b2_backup_prod_rclone_config.age;
+      file = "${private}/secrets/backblaze_b2_backup_prod_rclone_config.age";
       owner = "root";
       group = "root";
       mode = "400";

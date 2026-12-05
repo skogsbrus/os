@@ -106,28 +106,28 @@ in
     };
 
     age.secrets.morot_pw = {
-      file = ../secrets/morot.age;
+      file = "${private}/secrets/morot.age";
       owner = "root";
       group = "root";
       mode = "400";
     };
 
     age.secrets.cybercorp_pw = {
-      file = ../secrets/cybercorp.age;
+      file = "${private}/secrets/cybercorp.age";
       owner = "root";
       group = "root";
       mode = "400";
     };
 
     age.secrets.icecream_pw = {
-      file = ../secrets/icecreamiscream.age;
+      file = "${private}/secrets/icecreamiscream.age";
       owner = "root";
       group = "root";
       mode = "400";
     };
 
     age.secrets.ddclient_pw = {
-      file = ../secrets/ddclient.age;
+      file = "${private}/secrets/ddclient.age";
       owner = "root";
       group = "root";
       mode = "400";

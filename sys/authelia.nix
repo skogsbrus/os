@@ -3,6 +3,7 @@
 , pkgs
 , unstable
 , skogsbrus
+, private
 , ...
 }:
 let
@@ -31,14 +32,14 @@ in
     ];
 
     age.secrets.authelia_users_yaml = {
-      file = ../secrets/authelia_users_yaml.age;
+      file = "${private}/secrets/authelia_users_yaml.age";
       owner = "root";
       group = "root";
       mode = "444"; # TODO: make this only accessibly by root or fold into authelia config
     };
 
     age.secrets.authelia_cfg_yaml = {
-      file = ../secrets/authelia_cfg_yaml.age;
+      file = "${private}/secrets/authelia_cfg_yaml.age";
       owner = "root";
       group = "root";
       mode = "400";

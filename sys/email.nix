@@ -2,6 +2,7 @@
 , pkgs
 , lib
 , skogsbrus
+, private
 , ...
 }:
 let
@@ -15,7 +16,7 @@ in
 
   config = mkIf cfg.nullmailer {
     age.secrets.nullmailer_remotes = {
-      file = ../secrets/nullmailer_remotes.age;
+      file = "${private}/secrets/nullmailer_remotes.age";
       path = "/etc/nullmailer/remotes";
       owner = "nullmailer";
       group = "nullmailer";
