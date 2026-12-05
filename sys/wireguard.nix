@@ -114,6 +114,11 @@ in
       ];
 
       postUp = ''
+        # Answer connections that came in through the router (e.g. Caddy) via
+        # the router, not the tunnel. Lets the router pass real client IPs
+        # instead of rewriting every source to itself.
+        ${pkgs.iproute2}/bin/ip rule del from ${cfg.serverSubnet}.0/24 lookup main priority 1000 2>/dev/null || true
+        ${pkgs.iproute2}/bin/ip rule add from ${cfg.serverSubnet}.0/24 lookup main priority 1000
         # Allow peers from wg0 to connect via router
         ${pkgs.iproute2}/bin/ip route add ${cfg.subnet}.0/24 via ${cfg.serverSubnet}.1
         # Fastmail SMTP
@@ -122,6 +127,7 @@ in
       '';
 
       preDown = ''
+        ${pkgs.iproute2}/bin/ip rule del from ${cfg.serverSubnet}.0/24 lookup main priority 1000 || true
         ${pkgs.iproute2}/bin/ip route delete ${cfg.subnet}.0/24
         # Fastmail SMTP
         ${pkgs.iproute2}/bin/ip route delete 103.168.172.60/32
