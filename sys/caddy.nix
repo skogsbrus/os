@@ -95,6 +95,21 @@ in
         };
       };
     };
+    # The default rules only challenge browser-like user agents and let
+    # everything else through. Only browsers use the login portal, so after
+    # the default deny/allow rules, challenge every remaining request.
+    services.anubis.instances.auth.policy.extraBots = [
+      {
+        name = "challenge-everything";
+        path_regex = ".*";
+        action = "CHALLENGE";
+        challenge = {
+          algorithm = "fast";
+          difficulty = config.services.anubis.instances.auth.settings.DIFFICULTY;
+        };
+      }
+    ];
+
     services.anubis.instances.auth.settings = {
       TARGET = "http://localhost:9999"; # Authelia
       # Leading zero hex digits in the SHA-256 hash: about 16^5 = 1M hashes,
