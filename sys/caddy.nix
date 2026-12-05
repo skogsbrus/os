@@ -47,9 +47,14 @@ in
             reverse_proxy localhost:8096 { }
           '';
         };
+        # The login portal goes through Anubis, so bots must solve a
+        # proof-of-work challenge before they can try passwords. Other hosts
+        # need no challenge: forward_auth already rejects them without a session.
         "auth.${cfg.publicUrl}" = {
           extraConfig = ''
-            reverse_proxy localhost:9999 { }
+            reverse_proxy ${config.services.anubis.instances.auth.settings.BIND} {
+                header_up X-Real-Ip {remote_host}
+            }
           '';
         };
         "rss.${cfg.publicUrl}" = {
@@ -90,6 +95,14 @@ in
         };
       };
     };
+    services.anubis.instances.auth.settings = {
+      TARGET = "http://localhost:9999"; # Authelia
+      BIND_NETWORK = "tcp";
+      BIND = "127.0.0.1:8923";
+      METRICS_BIND_NETWORK = "tcp";
+      METRICS_BIND = "127.0.0.1:8924";
+    };
+
     systemd.services.caddy = {
       serviceConfig = skogsbrus.lib.overrideSystemdServiceOptions {
         name = "caddy";
