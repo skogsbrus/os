@@ -18,6 +18,9 @@ in
       settings = {
         PermitRootLogin = "no";
         PasswordAuthentication = false;
+        # NixOS enables this by default, and through PAM it asks for the
+        # password anyway. Keys only.
+        KbdInteractiveAuthentication = false;
       };
     };
   };
