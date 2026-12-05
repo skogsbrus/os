@@ -97,6 +97,11 @@ in
     };
     services.anubis.instances.auth.settings = {
       TARGET = "http://localhost:9999"; # Authelia
+      # Leading zero hex digits in the SHA-256 hash: about 16^5 = 1M hashes,
+      # a few seconds on a laptop. Each step multiplies the work by 16.
+      DIFFICULTY = 5;
+      # After a challenge, only redirect back to the login portal (no open redirect)
+      REDIRECT_DOMAINS = "auth.${cfg.publicUrl}";
       BIND_NETWORK = "tcp";
       BIND = "127.0.0.1:8923";
       METRICS_BIND_NETWORK = "tcp";
