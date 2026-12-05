@@ -179,10 +179,13 @@ in
             iptables -A FORWARD -i "$IFACE" -p tcp --dport 443 -d 10.77.77.38 -j ACCEPT -m state --state NEW,RELATED,ESTABLISHED
           done
         ''
-        # Rewrite source IP of HTTP(s) requests for Keeper to Router
+        # Hairpin from Keeper's own subnet: rewrite the source to the router,
+        # or Keeper would answer the client directly and the client would drop
+        # the reply. Other traffic keeps its real source IP; Keeper routes the
+        # replies back through the router (see wg1 postUp in wireguard.nix).
         ''
-          iptables -A POSTROUTING -t nat -p tcp -d 10.77.77.38 --dport 80 -j SNAT --to-source 10.77.77.1
-          iptables -A POSTROUTING -t nat -p tcp -d 10.77.77.38 --dport 443 -j SNAT --to-source 10.77.77.1
+          iptables -A POSTROUTING -t nat -s ${cfg.privateSubnet}.0/24 -p tcp -d 10.77.77.38 --dport 80 -j SNAT --to-source 10.77.77.1
+          iptables -A POSTROUTING -t nat -s ${cfg.privateSubnet}.0/24 -p tcp -d 10.77.77.38 --dport 443 -j SNAT --to-source 10.77.77.1
         ''
       ]);
 
