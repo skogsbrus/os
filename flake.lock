@@ -215,11 +215,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796449835,
-        "narHash": "sha256-vwF8xzjMa5O7A8KtCB2u+MgWRMRtlEcL9Otug5E+V1E=",
+        "lastModified": 1796450905,
+        "narHash": "sha256-IGH4F+Nmi6DpsIsg792bDB1LG7cj+OyTxSdS+hYG1NI=",
         "ref": "refs/heads/main",
-        "rev": "05ca59f22173ec09afa60f8062fff5ee638c048b",
-        "revCount": 32,
+        "rev": "67ba9f961583bead57e0ffc6ef3b1aa972ec4bb0",
+        "revCount": 33,
         "type": "git",
         "url": "ssh://git@github.com/skogsbrus/os-private"
       },
