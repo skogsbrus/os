@@ -198,11 +198,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796090349,
-        "narHash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI=",
-        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "lastModified": 1796122893,
+        "narHash": "sha256-uQzpsz0bX2OFFM/SyUbvl4N3J5nL1sd1f97MCLuWV3M=",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133931.0239e8531fa8/nixexprs.tar.zst"
       },
       "original": {
         "id": "nixpkgs",
@@ -215,11 +215,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796450905,
-        "narHash": "sha256-IGH4F+Nmi6DpsIsg792bDB1LG7cj+OyTxSdS+hYG1NI=",
+        "lastModified": 1796493681,
+        "narHash": "sha256-a3znM0U+vMEN/CSWoEUJd0K2qdc0SMbznweKPlafbxc=",
         "ref": "refs/heads/main",
-        "rev": "67ba9f961583bead57e0ffc6ef3b1aa972ec4bb0",
-        "revCount": 33,
+        "rev": "fd4f9b43aefebf81521ec70be7de49a187e72691",
+        "revCount": 34,
         "type": "git",
         "url": "ssh://git@github.com/skogsbrus/os-private"
       },
