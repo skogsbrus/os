@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, agenix, ... }:
 {
   users.users.johanan = {
     name = "johanan";
@@ -7,6 +7,11 @@
 
   imports = [
     ../../sys/keyboard/darwin
+  ];
+
+  # Edit agenix secrets in ~/code/os-private
+  environment.systemPackages = [
+    agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   # IMPORTANT!

@@ -159,6 +159,7 @@
       darwinConfigurations = {
         airm2 = darwin.lib.darwinSystem {
           system = "aarch64-darwin";
+          specialArgs = { inherit agenix; };
           modules = [
             ./hosts/airm2
             home-manager.darwinModules.home-manager
