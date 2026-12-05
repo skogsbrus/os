@@ -40,6 +40,7 @@ in
         HOME = "/tmp"; # Prevent GNUPG home dir error
       };
       user = "johanan";
+      group = "users"; # the default group only exists for the default user
     };
   };
 }
